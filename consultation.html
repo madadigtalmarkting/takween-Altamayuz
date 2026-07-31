@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>takween Altamayuz</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<style>
+
+
+body{
+  margin:0;
+  font-family:'Tahoma', sans-serif;
+  background:#fefefe;
+  height:2000px;
+  cursor:none;
+}
+
+/* الدائرة الكبيرة */
+.cursor{
+  position:fixed;
+  width:40px;
+  height:40px;
+    background:hsl(203, 83%, 84%);
+  border-radius:50%;
+  pointer-events:none;
+  transform:translate(-50%,-50%);
+  transition:0.1s;
+  z-index:9999;
+}
+
+/* النقطة الصغيرة */
+.cursor-dot{
+  position:fixed;
+  width:8px;
+  height:8px;
+   background:#0072cf;
+  border-radius:50%;
+  pointer-events:none;
+  transform:translate(-50%,-50%);
+  z-index:9999;
+}
+/* ================= HEADER ================= */
+
+header{
+  position:fixed;
+  top:10px;
+  width:95%;
+  right:50%;
+  transform:translateX(50%);
+
+  /* تدرج أزرق */
+  background:linear-gradient(
+     #e3f2fd
+ 
+  
+  );
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:14px 22px;
+  z-index:999;
+  border-radius:20px;
+  transition:0.3s ease;
+  box-shadow:0 8px 25px rgba(0,0,0,0.12);
+  backdrop-filter:blur(10px);
+}
+
+/* عند النزول */
+
+header.scrolled{
+  padding:10px 20px;
+
+  background:linear-gradient(
+    90deg,
+     #e3f2fd
+  );
+  
+}
+
+/* ================= LOGO ================= */
+
+.logo img{
+  width:78px;
+  transition:0.3s;
+}
+
+header.scrolled .logo img{
+  width:72px;
+}
+
+/* ================= NAV ================= */
+
+nav ul{
+  list-style:none;
+  display:flex;
+  gap:22px;
+  margin:0;
+  padding:0;
+  align-items:center;
+}
+
+nav ul li{
+  position:relative;
+}
+
+nav ul li a{
+  text-decoration:none;
+  color:hsl(230, 98%, 21%);
+  font-size:15px;
+  font-weight:500;
+  transition:.3s;
+}
+
+nav ul li a:hover,
+nav ul li a.active{
+  color:hsl(230, 63%, 27%);
+}
+
+/* ================= HOME BUTTON ================= */
+
+.home-btn{
+  background:linear-gradient(45deg,#60a5fa,#2563eb,#1e3a8a);
+  color:#fff !important;
+  padding:8px 18px;
+  border-radius:20px;
+  transition:.3s;
+}
+
+.home-btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 6px 18px rgba(0,0,0,.2);
+}
+
+/* ================= DROPDOWN ================= */
+
+.dropdown{
+  position:absolute;
+  top:48px;
+  right:0;
+  background:     #070707;
+  padding:10px;
+  border-radius:14px;
+  display:none;
+  flex-direction:column;
+  min-width:250px;
+  box-shadow:0 15px 35px rgba(0,0,0,0.1);
+}
+
+.dropdown.show{
+  display:flex;
+}
+
+.group h3{
+  margin:0;
+  cursor:pointer;
+  padding:12px;
+  color:#1e3a8a;
+  border-bottom:1px solid #dbeafe;
+  font-size:14px;
+  transition:.3s;
+}
+
+.group h3:hover{
+  color:#2563eb;
+}
+
+.sub{
+  display:none;
+  flex-direction:column;
+  padding-right:8px;
+}
+
+.sub a{
+  padding:10px;
+  font-size:13px;
+  color:#374151;
+  text-decoration:none;
+  border-radius:8px;
+  transition:.3s;
+}
+
+.sub a:hover{
+  background:#dbeafe;
+  color:#1d4ed8;
+}
+
+.group.active .sub{
+  display:flex;
+}
+
+/* ================= LANGUAGE ================= */
+
+.lang{
+  position:relative;
+  color:hsl(230, 98%, 21%);
+  cursor:pointer;
+  font-size:14px;
+  font-weight:500;
+}
+
+.lang-box{
+  position:absolute;
+  top:50px;
+  right:0;
+  background:#c4bff5;
+  border-radius:14px;
+  padding:10px;
+  min-width:140px;
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(10px);
+  transition:.3s;
+  box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+.lang-box.show{
+  opacity:1;
+  visibility:visible;
+  transform:translateY(0);
+}
+
+.lang-box img{
+  width:18px;
+  height:12px;
+  object-fit:cover;
+  border-radius:2px;
+}
+
+.lang-box a{
+  color:#1e3a8a;
+  text-decoration:none;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:13px;
+  padding:8px;
+  border-radius:8px;
+  transition:.3s;
+}
+
+.lang-box a:hover{
+  background:#dbeafe;
+  color:#0d47a1;
+}
+
+/* ================= MENU ICON ================= */
+
+.menu-toggle{
+  display:none;
+  font-size:24px;
+ color:hsl(230, 98%, 21%);
+  cursor:pointer;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:992px){
+
+  header{
+    width:96%;
+    padding:12px 18px;
+  }
+
+}
+
+@media(max-width:768px){
+
+  header{
+    top:8px;
+    width:94%;
+    padding:12px 15px;
+    border-radius:16px;
+  }
+
+  .logo img{
+    width:52px;
+  }
+
+  .menu-toggle{
+    display:block;
+  }
+
+  nav{
+    position:absolute;
+    top:72px;
+    right:0;
+    width:100%;
+    background:#1e3a8a;
+    border-radius:0 0 16px 16px;
+    display:none;
+  }
+
+  nav.active{
+    display:block;
+  }
+
+  nav ul{
+    flex-direction:column;
+    align-items:center;
+    gap:6px;
+    padding:15px;
+  }
+
+  nav ul li{
+    width:100%;
+  }
+
+  nav ul li a{
+    color:#ffffff;
+    width:100%;
+    text-align:center;
+    padding:12px;
+    display:block;
+    border-radius:10px;
+  }
+
+  nav ul li a:hover{
+    background:#2563eb;
+  }
+
+  .dropdown{
+    position:static;
+    width:100%;
+    background:#f8fbff;
+    box-shadow:none;
+  }
+
+  .lang-box{
+    top:55px;
+  }
+}
+
+@media(max-width:480px){
+
+  header{
+    width:95%;
+    padding:10px 12px;
+  }
+
+  .logo img{
+    width:46px;
+  }
+
+  nav ul li a{
+    font-size:14px;
+  }
+
+  .menu-toggle{
+    font-size:22px;
+  }
+}
+/* ================= HERO ================= */
+.hero{
+    position: relative;
+    width: 97%;
+    height: 90vh;
+    background: url("Copilot_20260731_062901.png") center center/cover no-repeat;
+    display: flex;
+    justify-content: left;   /* منتصف أفقي */
+    align-items: last baseline;       /* منتصف رأسي */
+    overflow: hidden;
+    text-align: left;
+    padding: 0 20px;
+}
+
+/* الطبقة الشفافة */
+.hero .overlay{
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        rgba(15,23,42,0.35),
+        rgba(30,58,138,0.75)
+    );
+}
+
+/* المحتوى */
+.hero-content{
+    position: relative;
+    z-index: 2;
+    max-width: 700px;
+    color: #fff;
+}
+
+.hero-content h2{
+    font-size: 18px;
+    color: #dbeafe;
+    margin-bottom: 15px;
+    font-weight: 500;
+}
+
+.hero-content h2 span{
+    color: #3b82f6;
+}
+
+.hero-content h1{
+    font-size: 60px;
+    font-weight: 800;
+    margin-bottom: 20px;
+    color: #fff;
+    text-shadow: 0 4px 15px rgba(0,0,0,.4);
+}
+
+.hero-content p{
+    font-size: 20px;
+    line-height: 2;
+    color: #f8fafc;
+    text-shadow: 0 2px 10px rgba(0,0,0,.4);
+}
+
+/* موبايل */
+@media (max-width:768px){
+    .hero{
+        height: 80vh;
+    }
+
+    .hero-content h1{
+        font-size: 33px;
+    }
+
+    .hero-content h2{
+        font-size: 14px;
+    }
+
+    .hero-content p{
+        font-size: 12px;
+    }
+ }
+
+.contact-section{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:70px;
+    padding:100px 8%;
+    background:#fff;
+    direction:rtl;
+}
+
+.contact-info{
+    flex:1;
+}
+
+.contact-info h1{
+    font-size:45px;
+    color:#1e3a8a;
+    margin-bottom:20px;
+    font-weight:800;
+}
+
+.contact-info p{
+    font-size:18px;
+    line-height:2;
+    color:#555;
+}
+
+.contact-form{
+    flex:1;
+}
+
+.contact-form form{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+.contact-form input,
+.contact-form textarea{
+    width:100%;
+    padding:18px;
+    border:1px solid #d6d6d6;
+    border-radius:12px;
+    font-family:'Tajawal',sans-serif;
+    font-size:16px;
+    outline:none;
+    transition:.3s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus{
+    border-color:#2563eb;
+    box-shadow:0 0 12px rgba(37,99,235,.2);
+}
+
+.contact-form textarea{
+    resize:none;
+}
+
+.contact-form button{
+    background:linear-gradient(90deg,#1e3a8a,#2563eb);
+    color:#fff;
+    border:none;
+    padding:16px;
+    border-radius:12px;
+    font-size:18px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.contact-form button:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 25px rgba(37,99,235,.3);
+}
+
+@media(max-width:768px){
+
+.contact-section{
+    flex-direction:column;
+    text-align:center;
+}
+
+.contact-info h1{
+    font-size:35px;
+}
+
+}
+
+.contact-info-section{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:80px;
+    padding:90px 8%;
+    background:#fff;
+    direction:rtl;
+}
+
+.about-contact{
+    flex:1.3;
+}
+
+.office-info{
+    flex:1;
+}
+
+.about-contact h1,
+.office-info h1{
+    font-size:42px;
+    color:#1e3a8a;
+    margin-bottom:30px;
+    font-weight:800;
+}
+
+.about-contact p{
+    color:#666;
+    font-size:18px;
+    line-height:2.2;
+}
+
+.info-item{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    margin-bottom:22px;
+}
+
+.info-item i{
+    width:55px;
+    height:55px;
+    min-width:55px;
+    background:linear-gradient(135deg,#2563eb,#1e3a8a);
+    color:#fff;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:22px;
+    box-shadow:0 8px 20px rgba(37,99,235,.25);
+}
+
+.info-item span{
+    color:#444;
+    font-size:18px;
+    line-height:1.8;
+}
+
+.info-item strong{
+    color:#1e3a8a;
+}
+
+@media(max-width:768px){
+
+    .contact-info-section{
+        flex-direction:column;
+        gap:50px;
+    }
+
+    .about-contact h1,
+    .office-info h1{
+        font-size:32px;
+    }
+
+    .about-contact p,
+    .info-item span{
+        font-size:16px;
+    }
+
+    .info-item i{
+        width:48px;
+        height:48px;
+        min-width:48px;
+        font-size:18px;
+    }
+
+}
+.map-title{
+    margin:40px 0 20px;
+    color:#1e3a8a;
+    font-size:24px;
+    font-weight:700;
+}
+
+.map{
+    width:100%;
+    overflow:hidden;
+    border-radius:20px;
+    box-shadow:0 15px 35px rgba(0,0,0,.12);
+}
+
+.map iframe{
+    display:block;
+    width:100%;
+    border:0;
+}
+
+.footer{
+    background:linear-gradient(
+        135deg,
+       #e3f2fd
+    );
+    color:#fff;
+    padding-top:70px;
+    direction:rtl;
+}
+
+
+.footer-container{
+    width:90%;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:60px;
+}
+
+
+.footer-box h2,
+.office-info h1{
+    margin-bottom:25px;
+    font-size:32px;
+    color:#062b5c;
+    font-weight:700;
+}
+
+
+.footer-box p{
+    color:#8b8b8b;
+    line-height:2;
+    font-size:18px;
+}
+
+
+.footer-box a{
+    color:#5d5d5d;
+    text-decoration:none;
+    font-weight:700;
+}
+
+
+/* بيانات المكتب */
+.office-info{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+}
+
+
+.info-item{
+    display:flex;
+    flex-direction:row;
+    align-items:center;
+    gap:15px;
+    margin-bottom:20px;
+    color:#1013a8;
+    font-size:20px;
+}
+
+
+.info-item i{
+    color:#273884;
+    font-size:24px;
+}
+
+
+/* التواصل */
+.contact-item{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    margin-bottom:22px;
+    color:#616163;
+    font-size:20px;
+}
+
+
+.contact-item i{
+    color:#413d8f;
+    font-size:24px;
+}
+
+
+.social{
+    margin-top:35px;
+}
+
+
+.social a{
+    width:48px;
+    height:48px;
+    background:#fff;
+    color:#1e3a8a;
+    display:inline-flex;
+    justify-content:center;
+    align-items:center;
+    border-radius:50%;
+    margin-left:10px;
+    font-size:20px;
+    transition:.3s;
+}
+
+
+.social a:hover{
+    background:#062b5c;
+    color:#fff;
+}
+
+
+/* الفورم */
+.footer form{
+    display:flex;
+    flex-direction:column;
+}
+
+
+.footer input,
+.footer textarea{
+    background:#fff;
+    color:#333;
+    border:none;
+    padding:18px;
+    margin-bottom:20px;
+    border-radius:5px;
+    font-family:Tajawal;
+    font-size:17px;
+}
+
+
+.footer textarea{
+    height:170px;
+    resize:none;
+}
+
+
+.footer button{
+    width:120px;
+    align-self:flex-start;
+    background:#1c65cd;
+    color:#fff;
+    border:none;
+    padding:15px;
+    border-radius:5px;
+    font-size:18px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+
+.footer button:hover{
+    background:#062b5c;
+}
+
+
+/* أسفل الفوتر */
+.footer-bottom{
+    margin-top:70px;
+    border-top:1px solid rgba(255,255,255,.3);
+    padding:25px 5%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+
+.logo-text{
+    font-size:22px;
+    color:#200462;
+    font-weight:700;
+}
+
+
+.copyright{
+    color:hsl(253, 87%, 26%);
+    font-size:17px;
+}
+
+
+/* الموبايل */
+@media(max-width:992px){
+
+    .footer-container{
+        grid-template-columns:1fr;
+    }
+
+
+    .footer-bottom{
+        flex-direction:column;
+        gap:15px;
+        text-align:center;
+    }
+
+
+    .footer button{
+        width:100%;
+    }
+
+}
+.floating-contact{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+    z-index:9999;
+}
+
+.floating-contact a{
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:#fff;
+    font-size:28px;
+    text-decoration:none;
+    box-shadow:0 5px 15px rgba(0,0,0,.3);
+}
+
+.whatsapp{
+    background:#25D366;
+}
+
+.phone{
+    background:#007bff;
+}
+
+.floating-contact a:hover{
+    transform:scale(1.1);
+    transition:.3s;
+}
+
+.about{
+    direction: rtl;
+    text-align: right;
+    padding: 40px 7%;
+    font-family: "Tajawal", sans-serif;
+}
+
+
+.about h1{
+    text-align:center;
+    font-size:55px;
+    font-weight:800;
+    color:#1e6fa8;
+    margin-bottom:120px;
+}
+
+
+.change-word{
+    display:inline-block;
+    background:#1e6fa8;
+    color:white;
+    padding:0 15px;
+    border-radius:3px;
+    animation: change 4s infinite;
+}
+
+
+@keyframes change{
+
+0%,45%{
+content:"العمرة";
+}
+
+50%,100%{
+content:"الحج";
+}
+
+}
+
+
+.intro{
+    color:#777;
+    font-size:22px;
+    line-height:2;
+    text-align:center;
+    margin-bottom:100px;
+}
+
+
+.box{
+    margin-bottom:70px;
+}
+
+
+.box h2{
+    color:#22355c;
+    font-size:38px;
+    margin-bottom:30px;
+}
+
+
+.box p{
+    color:#777;
+    font-size:22px;
+    line-height:2;
+}
+
+
+
+/* موبايل */
+
+@media(max-width:768px){
+
+.about h1{
+ font-size:32px;
+ margin-bottom:60px;
+}
+
+.intro,
+.box p{
+ font-size:18px;
+}
+
+.box h2{
+ font-size:28px;
+}
+
+}
+ /* ================= الإحصائيات ================= */
+
+.faq-section{
+    display:flex;
+    justify-content:space-between;
+    gap:70px;
+    padding:90px 8%;
+    background:#f8fbff;
+}
+
+
+.faq-content{
+    width:45%;
+}
+
+
+.faq-content h1{
+    font-size:42px;
+    color:#1e3a8a;
+}
+
+
+.faq-content p{
+    color:#666;
+    font-size:18px;
+    line-height:2;
+}
+
+
+.faq-box{
+    width:45%;
+}
+
+
+.accordion{
+    width:100%;
+    background:#1e3a8a;
+    color:#fff;
+    padding:18px;
+    border:none;
+    border-radius:10px;
+    font-size:18px;
+    cursor:pointer;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:10px;
+}
+
+
+.accordion span{
+    font-size:25px;
+}
+
+
+.panel{
+    max-height:0;
+    overflow:hidden;
+    background:#fff;
+    border-radius:10px;
+    transition:.4s ease;
+    margin-bottom:20px;
+}
+
+
+.panel p{
+    padding:20px;
+    color:#555;
+    line-height:2;
+}
+
+
+.accordion.active span{
+    transform:rotate(45deg);
+}
+
+
+@media(max-width:768px){
+
+    .faq-section{
+        flex-direction:column;
+    }
+
+    .faq-content,
+    .faq-box{
+        width:100%;
+    }
+
+}
+
+.contact-section{
+    padding:80px 20px;
+    background:#f8fbff;
+}
+
+.contact-container{
+    max-width:1200px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:300px 1fr;
+    gap:50px;
+    align-items:center;
+}
+
+
+/* الكلام ناحية اليمين */
+.contact-title{
+    text-align:right;
+}
+
+.contact-title h2{
+    color:#2563eb;
+    font-size:18px;
+}
+
+.contact-title h1{
+    color:#082f6d;
+    font-size:28px;
+    line-height:1.5;
+}
+
+.contact-title p{
+    color:#666;
+    font-size:15px;
+    line-height:2;
+}
+
+
+/* الفورمة */
+.contact-form{
+    background:#fff;
+    padding:40px;
+    border-radius:25px;
+    box-shadow:0 15px 40px rgba(0,0,0,.08);
+
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+
+
+.input-box input,
+.input-box select,
+.input-box textarea{
+    width:100%;
+    padding:15px;
+    border:1px solid #ddd;
+    border-radius:12px;
+    font-size:16px;
+    box-sizing:border-box;
+}
+
+
+.full{
+    grid-column:1/-1;
+}
+
+
+.contact-form button{
+    grid-column:1/-1;
+    background:#1d4ed8;
+    color:white;
+    border:0;
+    padding:16px;
+    border-radius:12px;
+    font-size:18px;
+    cursor:pointer;
+}
+
+
+@media(max-width:900px){
+
+.contact-container{
+    grid-template-columns:1fr;
+}
+
+.contact-title{
+    text-align:center;
+}
+
+.contact-form{
+    grid-template-columns:1fr;
+}
+
+}
+</style>
+</head>
+<body>
+    <div class="cursor"></div>
+<div class="cursor-dot"></div>
+<header>
+<div class="logo">
+  <img src="photo_2026-07-30_20-22-48.jpg" alt="logo">
+</div>
+
+<div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+<nav id="nav">
+<ul>
+
+<li><a href="index1.html"> الرئيسية</a></li>
+<li><a href="about.html" >من شركه</a></li>
+
+
+<li><a href="portfolio.html">الخدمات</a></li>
+<li><a href="articles.html">المداونة</a></li>
+<li><a href="consultation.html"class="active home-btn">أسئلة مكرره</a></li>
+<li><a href="contect.html" >التواصل معنا</a></li>
+
+</ul>
+</nav>
+
+<div class="lang" onclick="toggleLang()">
+<span>AR ▼</span>
+
+<div class="lang-box" id="langBox">
+<a href="about.html"><img src="https://flagcdn.com/eg.svg"> العربية</a>
+<a href="about1.html"><img src="https://flagcdn.com/us.svg"> English</a>
+</div>
+
+</div>
+</header>
+<section class="hero">
+
+    <div class="overlay"></div>
+
+    <div class="hero-content">
+        <h2>الرئيسية<<أسئلة مكرره </h2>
+        <h1>أسئلة مكرره </h1>
+
+    </div>
+
+</section>
+<section class="faq-section">
+
+    <div class="faq-content">
+        <h1>الأسئلة المتكررة</h1>
+
+        <p>
+            مجموعة من الأسئلة المتكررة بصفة مستمرة لشركة تكوين التميز المحددة ، لمساعدتكم
+            في الحصول على إجابات سريعة حول خدمات العمرة والحج والحجوزات
+            وطرق التواصل معنا.
+        </p>
+    </div>
+
+
+    <div class="faq-box">
+
+        <div class="faq-item">
+
+            <button class="accordion">
+                ما هي خطوات حجز برنامج العمرة؟
+                <span>+</span>
+            </button>
+
+            <div class="panel">
+                <p>
+                    يمكنك التواصل معنا عبر الهاتف أو الواتساب، ثم اختيار البرنامج
+                    المناسب وإرسال البيانات المطلوبة لإتمام الحجز.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="faq-item">
+
+            <button class="accordion">
+                هل توفر الشركة خدمة استخراج تصريح العمرة؟
+                <span>+</span>
+            </button>
+
+            <div class="panel">
+                <p>
+                    نعم، نوفر خدمة إصدار تصاريح العمرة بالإضافة إلى حجز الفنادق
+                    ووسائل النقل طوال مدة الرحلة.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+  <section class="contact-section" id="contact">
+
+    <div class="contact-container">
+
+        <div class="contact-title">
+        
+            <h1>هل لديك استفسار عن الحج أو العمرة؟</h1>
+
+            <p>
+                يسعد فريقنا بالإجابة على جميع استفساراتكم
+                ومساعدتكم في اختيار الباقة المناسبة.
+                أرسل استفسارك الآن وسنتواصل معك في أقرب وقت.
+            </p>
+        </div>
+
+
+        <form class="contact-form">
+
+            <div class="input-box">
+                <input type="text" placeholder="الاسم بالكامل" required>
+            </div>
+
+            <div class="input-box">
+                <input type="tel" placeholder="رقم الجوال" required>
+            </div>
+
+            <div class="input-box">
+                <input type="email" placeholder="البريد الإلكتروني">
+            </div>
+
+            <div class="input-box">
+                <input type="text" placeholder="الدولة">
+            </div>
+
+            <div class="input-box">
+                <select required>
+                    <option selected disabled>نوع الطلب</option>
+                    <option>استفسار عن الحج</option>
+                    <option>استفسار عن العمرة</option>
+                    <option>حجز باقة</option>
+                    <option>استخراج تأشيرة</option>
+                </select>
+            </div>
+
+            <div class="input-box full">
+                <textarea rows="6" placeholder="اكتب استفسارك هنا..."></textarea>
+            </div>
+
+            <button type="submit">
+                إرسال الاستفسار
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+<div class="floating-contact">
+
+    <a href="https://wa.me/+966557601339" target="_blank" class="whatsapp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <a href="tel:+966557601339" class="phone">
+        <i class="fas fa-phone"></i>
+    </a>
+
+</div>
+
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <!-- عن الشركة -->
+        <div class="footer-box">
+            <h2>عن الشركة</h2>
+
+            <p>
+                إحدى شركات العمرة السعودية المعتمدة من قبل وزارة الحج والعمرة
+                بموجب ترخيص رقم 1580، تقدم الشركة أفضل الخدمات بما في ذلك أفضل
+                الخيارات للفنادق ووسائل النقل المريحة وتصاريح دخول العمرة.
+            </p>
+
+            <a href="#">اقرأ المزيد <i class="fas fa-angle-left"></i></a>
+        </div>
+        
+        <!-- بيانات التواصل -->
+        <div class="footer-box">
+            <h2>تواصل معنا</h2>
+
+            <div class="contact-item">
+                <i class="fas fa-mobile-alt"></i>
+                <span>+966557601339</span>
+            </div>
+
+            <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <span>takweenaltamayuz0@gmail.com</span>
+            </div>
+
+            <div class="contact-item">
+                <i class="fas fa-location-dot"></i>
+                <span>العنوان: مكه حي الحسينيه</span>
+            </div>
+
+            <div class="social">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+                <a href="#"><i class="fab fa-x-twitter"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+            </div>
+
+        </div>
+
+        <!-- نموذج -->
+        <div class="footer-box">
+            <h2>ارسل لنا رسالة</h2>
+
+            <form>
+
+                <input type="text" placeholder="اسمك">
+
+                <input type="email" placeholder="بريدك الإلكتروني">
+
+                <textarea placeholder="رسالتك"></textarea>
+
+                <button>إرسال</button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+
+        <div class="logo-text">
+            takween Altamayuz
+        </div>
+
+        <div class="copyright">
+            شركة تكوين التميز المحددة لخدمات المعتمرين © جميع حقوق الطبع والنشر محفوظة 2026
+        </div>
+
+    </div>
+
+</footer>
+<script>
+
+// فتح وإغلاق منيو الموبايل
+function toggleMenu(){
+    document.getElementById("nav").classList.toggle("active");
+}
+
+
+// فتح وإغلاق قائمة اللغة
+function toggleLang(){
+    document.getElementById("langBox").classList.toggle("show");
+}
+
+
+// تغيير شكل الهيدر عند النزول
+window.addEventListener("scroll", function(){
+
+    const header = document.querySelector("header");
+
+    if(window.scrollY > 50){
+        header.classList.add("scrolled");
+    }else{
+        header.classList.remove("scrolled");
+    }
+
+});
+
+
+// إغلاق القائمة عند الضغط على أي رابط
+document.querySelectorAll("#nav a").forEach(link=>{
+
+    link.addEventListener("click",()=>{
+
+        document.getElementById("nav").classList.remove("active");
+
+    });
+
+});
+
+
+// إغلاق اللغة عند الضغط خارجها
+document.addEventListener("click",function(e){
+
+    const lang=document.querySelector(".lang");
+    const box=document.getElementById("langBox");
+
+    if(lang && !lang.contains(e.target)){
+
+        box.classList.remove("show");
+
+    }
+
+});
+
+
+// حركة الماوس
+const cursor = document.querySelector(".cursor");
+const dot = document.querySelector(".cursor-dot");
+
+
+document.addEventListener("mousemove",(e)=>{
+
+    if(cursor && dot){
+
+        dot.style.left = e.clientX + "px";
+        dot.style.top = e.clientY + "px";
+
+        cursor.style.left = e.clientX + "px";
+        cursor.style.top = e.clientY + "px";
+
+    }
+
+});
+
+
+
+// الأسئلة المتكررة
+const accordion = document.querySelectorAll(".accordion");
+
+
+accordion.forEach((btn)=>{
+
+    btn.addEventListener("click",function(){
+
+        this.classList.toggle("active");
+
+        let panel = this.nextElementSibling;
+
+
+        if(panel.style.maxHeight){
+
+            panel.style.maxHeight = null;
+
+        }else{
+
+            panel.style.maxHeight = panel.scrollHeight + "px";
+
+        }
+
+
+    });
+
+});
+
+</script>
+</body>
+</html>
